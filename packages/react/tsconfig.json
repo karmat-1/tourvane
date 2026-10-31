@@ -2,7 +2,10 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "types": [],
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "paths": {
+      "@tourvane/core": ["../core/src/index.ts"]
+    }
   },
   "include": ["src", "tests"]
 }
