@@ -17,7 +17,7 @@
     "playground:build": "pnpm --filter @tourvane/playground build",
     "examples:build": "pnpm -r --filter \"./examples/*\" build",
     "e2e": "pnpm playground:build && pnpm website:build && playwright test",
-    "e2e:examples": "pnpm examples:build && E2E_EXAMPLES=1 playwright test --project=examples",
+    "e2e:examples": "pnpm examples:build && E2E_SUITE=examples playwright test",
     "pack:check": "node scripts/pack-check.mjs",
     "size": "node scripts/size.mjs",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm pack:check && pnpm size",

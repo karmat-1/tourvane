@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Browser tests. They run against production builds (the playground and the framework
- * examples), so they exercise the packages exactly as consumers receive them.
+ * Browser tests. They run against production builds (the playground, the website and the
+ * framework examples), so they exercise the packages exactly as consumers receive them.
  *
  * Set E2E_BROWSER_CHANNEL=msedge (or chrome) to use an installed browser instead of
  * Playwright's bundled Chromium.
@@ -10,11 +10,18 @@ import { defineConfig, devices } from '@playwright/test';
 const channel = process.env.E2E_BROWSER_CHANNEL;
 
 /**
- * Framework examples are verified against their production builds. They are opt in because
- * each needs its own server: E2E_EXAMPLES=1 runs all of them (after `pnpm examples:build`),
- * E2E_EXAMPLES=react,vue only those whose names end with one of the given words.
+ * E2E_SUITE=examples runs only the framework examples and starts only their servers, so it needs
+ * nothing but `pnpm examples:build` (the playground and website are not built for it). Without
+ * it, the playground and website suites run, plus any examples requested with E2E_EXAMPLES.
  */
-const selected = (process.env.E2E_EXAMPLES ?? '').split(',').filter(Boolean);
+const examplesOnly = process.env.E2E_SUITE === 'examples';
+
+/**
+ * Framework examples are verified against their production builds. Each needs its own server:
+ * E2E_EXAMPLES=1 runs all of them (after `pnpm examples:build`), E2E_EXAMPLES=react,vue only
+ * those whose names end with one of the given words. E2E_SUITE=examples alone means all of them.
+ */
+const selected = (process.env.E2E_EXAMPLES ?? (examplesOnly ? '1' : '')).split(',').filter(Boolean);
 const exampleServers = [
   { name: '@tourvane/example-vanilla', port: 4301 },
   { name: '@tourvane/example-react', port: 4302 },
@@ -32,7 +39,42 @@ const exampleServers = [
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   }));
-const withExamples = exampleServers.length > 0;
+
+/** The playground and website suites: Chromium, Firefox, WebKit, and a phone. */
+const siteProjects = [
+  {
+    name: 'desktop',
+    use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
+    testIgnore: [/examples[\\/]/, /mobile\.spec\.ts/],
+  },
+  // Cross browser runs: Gecko and WebKit engines.
+  ...(['firefox', 'webkit'] as const).map((browser) => ({
+    name: browser,
+    use: {
+      ...devices[browser === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'],
+      viewport: { width: 1280, height: 800 },
+    },
+    testIgnore: [/examples[\\/]/, /mobile\.spec\.ts/],
+  })),
+  {
+    name: 'mobile',
+    use: { ...devices['Pixel 7'] },
+    testMatch: /mobile\.spec\.ts/,
+  },
+];
+
+const siteServers = [
+  {
+    command: 'pnpm --filter @tourvane/playground preview',
+    url: 'http://localhost:4173',
+    reuseExistingServer: !process.env.CI,
+  },
+  {
+    command: 'pnpm --filter @tourvane/website preview',
+    url: 'http://localhost:4400',
+    reuseExistingServer: !process.env.CI,
+  },
+];
 
 export default defineConfig({
   testDir: './e2e',
@@ -52,26 +94,8 @@ export default defineConfig({
     ...(channel ? { channel } : {}),
   },
   projects: [
-    {
-      name: 'desktop',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
-      testIgnore: [/examples[\\/]/, /mobile\.spec\.ts/],
-    },
-    // Cross browser runs of the playground suite: Gecko and WebKit engines.
-    ...(['firefox', 'webkit'] as const).map((browser) => ({
-      name: browser,
-      use: {
-        ...devices[browser === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'],
-        viewport: { width: 1280, height: 800 },
-      },
-      testIgnore: [/examples[\\/]/, /mobile\.spec\.ts/],
-    })),
-    {
-      name: 'mobile',
-      use: { ...devices['Pixel 7'] },
-      testMatch: /mobile\.spec\.ts/,
-    },
-    ...(withExamples
+    ...(examplesOnly ? [] : siteProjects),
+    ...(exampleServers.length > 0
       ? [
           {
             name: 'examples',
@@ -81,17 +105,5 @@ export default defineConfig({
         ]
       : []),
   ],
-  webServer: [
-    {
-      command: 'pnpm --filter @tourvane/playground preview',
-      url: 'http://localhost:4173',
-      reuseExistingServer: !process.env.CI,
-    },
-    {
-      command: 'pnpm --filter @tourvane/website preview',
-      url: 'http://localhost:4400',
-      reuseExistingServer: !process.env.CI,
-    },
-    ...(withExamples ? exampleServers : []),
-  ],
+  webServer: [...(examplesOnly ? [] : siteServers), ...exampleServers],
 });

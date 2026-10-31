@@ -2,7 +2,8 @@ import { expect, type Page } from '@playwright/test';
 
 /** True when E2E_EXAMPLES asks for the example whose package name ends with `suffix`. */
 export function exampleWanted(suffix: string): boolean {
-  const only = process.env.E2E_EXAMPLES ?? '';
+  // Mirrors playwright.config.ts: E2E_SUITE=examples without E2E_EXAMPLES means every example.
+  const only = process.env.E2E_EXAMPLES ?? (process.env.E2E_SUITE === 'examples' ? '1' : '');
   return only === '1' || only.split(',').some((word) => word && suffix.endsWith(word));
 }
 

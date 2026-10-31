@@ -38,7 +38,7 @@ Read [docs/architecture.md](docs/architecture.md) before changing the engine or 
 | `pnpm e2e`          | Builds the playground and website; browser tests in Chromium, Firefox, WebKit and mobile |
 | `pnpm e2e:examples` | Builds all framework examples and tests each one in a browser                            |
 
-Run a subset of examples with `E2E_EXAMPLES=nuxt,app-router pnpm exec playwright test --project=examples`
+Run a subset of examples with `E2E_SUITE=examples E2E_EXAMPLES=nuxt,app-router pnpm exec playwright test`
 (after building them).
 
 ## Guidelines
