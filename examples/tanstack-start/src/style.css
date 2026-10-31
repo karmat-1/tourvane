@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+  background: #f5f7fb;
+}
+
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.box {
+  padding: 20px;
+  border: 1px solid #e3e8f1;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+}
+
+.custom-note {
+  margin: 0;
+  font-size: 13px;
+  color: #2450f0;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+}

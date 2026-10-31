@@ -1,0 +1,17 @@
+{
+  "name": "@tourvane/example-vanilla",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node copy-cdn-files.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4301 --strictPort"
+  },
+  "dependencies": {
+    "@tourvane/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.3.5"
+  }
+}

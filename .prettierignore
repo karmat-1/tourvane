@@ -1,0 +1,15 @@
+dist
+coverage
+pnpm-lock.yaml
+.next
+.nuxt
+.output
+.tanstack
+test-results
+playwright-report
+**/routeTree.gen.ts
+*.png
+**/public/vendor
+**/next-env.d.ts
+.claude
+.pack

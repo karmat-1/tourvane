@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tourvane: accessible product tours for any framework</title>
+    <meta
+      name="description"
+      content="Tourvane is an open source, framework agnostic product tour library: indicators, guide cards and multi page cards for React, Vue, Next.js, Nuxt, TanStack and plain JavaScript."
+    />
+    <meta property="og:title" content="Tourvane" />
+    <meta
+      property="og:description"
+      content="Accessible, framework agnostic product tours and onboarding overlays."
+    />
+    <meta name="theme-color" content="#2450f0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const saved = localStorage.getItem('tv-site-theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol
+          id="i-arrow-right"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"
+          />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+          />
+        </symbol>
+        <symbol
+          id="i-copy"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="9" y="9" width="12" height="12" rx="2" />
+          <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+        </symbol>
+        <symbol
+          id="i-check"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </symbol>
+        <symbol
+          id="i-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          />
+        </symbol>
+        <symbol
+          id="i-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        </symbol>
+        <symbol
+          id="i-layers"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12 3 9 5-9 5-9-5 9-5z" />
+          <path d="m3 13 9 5 9-5" />
+        </symbol>
+        <symbol
+          id="i-target"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </symbol>
+        <symbol
+          id="i-access"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="4.5" r="1.5" />
+          <path d="M5 8.5l7 1.5 7-1.5" />
+          <path d="M12 10v5l-3 6M12 15l3 6" />
+        </symbol>
+        <symbol
+          id="i-server"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <rect x="3" y="4" width="18" height="7" rx="2" />
+          <rect x="3" y="13" width="18" height="7" rx="2" />
+          <path d="M7 7.5h.01M7 16.5h.01" />
+        </symbol>
+        <symbol
+          id="i-feather"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 4c-6 0-11 4-12 10l-2 6" />
+          <path d="M8 14h7c2-1 4-4 5-7" />
+        </symbol>
+        <symbol
+          id="i-palette"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path
+            d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1-1.5-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"
+          />
+          <circle cx="7.5" cy="11" r="1" />
+          <circle cx="10" cy="7" r="1" />
+          <circle cx="15" cy="7" r="1" />
+        </symbol>
+        <symbol
+          id="i-save"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 8v4l3 2" />
+          <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" />
+          <path d="M3 4v4h4" />
+        </symbol>
+        <symbol
+          id="i-shield"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z" />
+          <path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol
+          id="i-chart"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M4 20h16M7 16v-5M12 16V7M17 16v-8" />
+        </symbol>
+        <symbol
+          id="i-bell"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z" />
+          <path d="M10 21h4" />
+        </symbol>
+        <symbol
+          id="i-home"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m3 11 9-7 9 7" />
+          <path d="M5 10v10h14V10" />
+        </symbol>
+        <symbol
+          id="i-users"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="9" cy="8" r="3.5" />
+          <path
+            d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2 .8 3 2.9 3 5.7"
+          />
+        </symbol>
+        <symbol
+          id="i-sliders"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="10" cy="17" r="2" />
+        </symbol>
+        <symbol
+          id="i-menu"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol
+          id="i-close"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M18 6 6 18M6 6l12 12" />
+        </symbol>
+        <symbol
+          id="i-plus"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-site-tour="nav">
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="Tourvane home">
+          <img src="/logo.png" alt="" width="32" height="32" />
+          <span>Tourvane</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#patterns">Patterns</a>
+          <a href="#features">Features</a>
+          <a href="#frameworks">Frameworks</a>
+          <a href="https://github.com/karmat-1/tourvane/tree/main/docs">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+          >
+            <svg class="when-light" width="18" height="18" aria-hidden="true">
+              <use href="#i-moon" />
+            </svg>
+            <svg class="when-dark" width="18" height="18" aria-hidden="true">
+              <use href="#i-sun" />
+            </svg>
+          </button>
+          <button type="button" class="button button-ghost hide-sm" id="site-tour-button">
+            Tour this page
+          </button>
+          <a
+            class="button button-dark github-button"
+            href="https://github.com/karmat-1/tourvane"
+            data-site-tour="github"
+          >
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-github" /></svg>
+            <span class="button-label">GitHub</span>
+          </a>
+          <button
+            type="button"
+            class="icon-button menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <svg class="when-closed" width="20" height="20" aria-hidden="true">
+              <use href="#i-menu" />
+            </svg>
+            <svg class="when-open" width="20" height="20" aria-hidden="true">
+              <use href="#i-close" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+        <div class="container mobile-menu-inner">
+          <a href="#patterns">Patterns</a>
+          <a href="#features">Features</a>
+          <a href="#frameworks">Frameworks</a>
+          <a href="https://github.com/karmat-1/tourvane/tree/main/docs">Docs</a>
+          <button type="button" class="button button-ghost" id="menu-site-tour">
+            Tour this page
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero ------------------------------------------------------------------------------- -->
+      <section class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-copy">
+          <p class="eyebrow">
+            <span class="pill">Open source</span>
+            <span class="eyebrow-long"
+              >React, Vue, Next.js, Nuxt, TanStack and plain JavaScript</span
+            >
+            <span class="eyebrow-short">For every framework</span>
+          </p>
+          <h1>Product tours that feel <span class="gradient-text">native to your app</span></h1>
+          <p class="lede">
+            Tourvane guides people through your interface with indicators, guide cards and multi
+            page cards. Accessible by default, positioned by Floating UI, and safe to server render.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="button button-primary button-lg" id="demo-start">
+              <svg width="18" height="18" aria-hidden="true"><use href="#i-play" /></svg>
+              Start the live demo
+            </button>
+            <div class="install" data-site-tour="install">
+              <code id="install-command">npm install @tourvane/core</code>
+              <button
+                type="button"
+                class="icon-button"
+                id="copy-install"
+                aria-label="Copy install command"
+              >
+                <svg class="copy-icon" width="16" height="16" aria-hidden="true">
+                  <use href="#i-copy" />
+                </svg>
+                <svg class="copied-icon" width="16" height="16" aria-hidden="true">
+                  <use href="#i-check" />
+                </svg>
+              </button>
+              <span class="visually-hidden" role="status" id="copy-status"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- The app the live demo tours. It is a working mock: everything is real DOM. -->
+        <div class="container">
+          <div class="app-window" id="demo-app">
+            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="mock">
+              <aside class="mock-sidebar" aria-label="Demo navigation">
+                <div class="mock-brand"><span class="mock-logo"></span> Northwind</div>
+                <button type="button" class="mock-nav active">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-home" /></svg>
+                  Overview
+                </button>
+                <button type="button" class="mock-nav" data-demo="reports">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-chart" /></svg>
+                  Reports
+                </button>
+                <button type="button" class="mock-nav">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-users" /></svg>
+                  Customers
+                </button>
+                <button type="button" class="mock-nav" data-demo="settings">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-sliders" /></svg>
+                  Settings
+                </button>
+              </aside>
+              <div class="mock-main">
+                <div class="mock-topbar">
+                  <div class="mock-search" aria-hidden="true">Search</div>
+                  <button
+                    type="button"
+                    class="mock-icon"
+                    data-demo="notifications"
+                    aria-label="Notifications"
+                  >
+                    <svg width="16" height="16" aria-hidden="true"><use href="#i-bell" /></svg>
+                  </button>
+                  <button type="button" class="mock-create" data-demo="create">
+                    <svg width="14" height="14" aria-hidden="true"><use href="#i-plus" /></svg> New
+                    project
+                  </button>
+                </div>
+                <div class="mock-kpis" data-demo="kpis">
+                  <div class="mock-kpi">
+                    <span>Revenue</span><strong>$48.2k</strong><em class="up">+12%</em>
+                  </div>
+                  <div class="mock-kpi">
+                    <span>Active users</span><strong>3,914</strong><em class="up">+4%</em>
+                  </div>
+                  <div class="mock-kpi">
+                    <span>Churn</span><strong>1.8%</strong><em class="down">+0.2%</em>
+                  </div>
+                </div>
+                <div class="mock-chart" data-demo="chart">
+                  <div class="mock-chart-head">
+                    <span>Weekly traffic</span><span class="mock-chip">This week</span>
+                  </div>
+                  <div class="mock-bars" aria-hidden="true">
+                    <i style="--h: 42%"></i><i style="--h: 64%"></i><i style="--h: 50%"></i
+                    ><i style="--h: 78%"></i><i style="--h: 66%"></i><i style="--h: 92%"></i
+                    ><i style="--h: 58%"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proof bar ---------------------------------------------------------------------------- -->
+      <section class="container stats" aria-label="At a glance">
+        <div><strong>~21 kB</strong><span>gzipped with positioning</span></div>
+        <div><strong>1</strong><span>runtime dependency</span></div>
+        <div><strong>8</strong><span>frameworks verified</span></div>
+        <div><strong>3</strong><span>browser engines tested</span></div>
+      </section>
+
+      <!-- Patterns ----------------------------------------------------------------------------- -->
+      <section class="section" id="patterns" data-site-tour="patterns">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Three patterns</p>
+            <h2>Point, explain, or walk through</h2>
+            <p>Mix them freely in one tour. Each step can show a card, an indicator, or both.</p>
+          </div>
+          <div class="pattern-grid">
+            <article class="pattern">
+              <div class="pattern-art art-indicator" aria-hidden="true">
+                <div class="art-block"></div>
+                <span class="art-dot">1</span>
+              </div>
+              <h3>Indicators</h3>
+              <p>
+                Numbered, icon, dot or custom markers pinned to elements. Show one at a time or all
+                at once.
+              </p>
+              <button type="button" class="link-button" data-demo-at="notifications">
+                See it live
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+            </article>
+            <article class="pattern">
+              <div class="pattern-art art-card" aria-hidden="true">
+                <div class="art-block small"></div>
+                <div class="art-card-box"><b></b><i></i><i class="short"></i><u></u></div>
+              </div>
+              <h3>Guide cards</h3>
+              <p>
+                A title, description, icon, media and actions, anchored to its target with a
+                spotlight.
+              </p>
+              <button type="button" class="link-button" data-demo-at="kpis">
+                See it live
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+            </article>
+            <article class="pattern">
+              <div class="pattern-art art-pages" aria-hidden="true">
+                <div class="art-card-box">
+                  <b></b><i></i><i class="short"></i
+                  ><span class="art-pager"><s></s><s class="on"></s><s></s></span>
+                </div>
+              </div>
+              <h3>Multi page cards</h3>
+              <p>
+                Several pages in one step, with page navigation that never advances the tour by
+                accident.
+              </p>
+              <button type="button" class="link-button" data-demo-at="settings">
+                See it live
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features ----------------------------------------------------------------------------- -->
+      <section class="section section-tint" id="features" data-site-tour="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Built for production</p>
+            <h2>The hard parts, handled</h2>
+            <p>
+              Everything a tour needs to survive a real app: routers, re-renders, scroll containers
+              and screen readers.
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-layers" /></svg
+              ></span>
+              <h3>Framework agnostic</h3>
+              <p>
+                One headless engine and one renderer. React and Vue content is projected in, keeping
+                your context and state.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-target" /></svg
+              ></span>
+              <h3>Precise positioning</h3>
+              <p>
+                Floating UI flips, shifts and follows targets through scrolling, resizing and nested
+                scroll containers.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-access" /></svg
+              ></span>
+              <h3>Accessible by default</h3>
+              <p>
+                Real dialogs, focus moved in and restored, keyboard navigation, live announcements
+                and reduced motion.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-server" /></svg
+              ></span>
+              <h3>Server rendering safe</h3>
+              <p>
+                No DOM access until a tour starts and no hydration mismatches, from Next.js to Nuxt
+                to TanStack Start.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-feather" /></svg
+              ></span>
+              <h3>Resilient targets</h3>
+              <p>
+                Waits for elements that render late, follows route changes, and recovers when a
+                target is replaced.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-palette" /></svg
+              ></span>
+              <h3>Yours to style</h3>
+              <p>
+                Light and dark themes, CSS variables, scoped styles, and optional icons from any
+                library you like.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-save" /></svg
+              ></span>
+              <h3>Remembers progress</h3>
+              <p>
+                Opt in persistence with any storage, so people resume where they left off and are
+                not asked twice.
+              </p>
+            </article>
+            <article class="feature">
+              <span class="feature-icon"
+                ><svg width="22" height="22" aria-hidden="true"><use href="#i-shield" /></svg
+              ></span>
+              <h3>Clean teardown</h3>
+              <p>
+                Every listener, observer and node is released on destroy, verified by leak tests in
+                three browsers.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frameworks --------------------------------------------------------------------------- -->
+      <section class="section" id="frameworks">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="kicker">Works where you work</p>
+            <h2>A few lines in any stack</h2>
+            <p>
+              The same tour definition runs everywhere. Each integration below ships as a runnable
+              example and is tested in a real browser against its production build.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-check" /></svg> Plain
+                JavaScript and a script tag build
+              </li>
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-check" /></svg> React
+                18 and 19, StrictMode safe
+              </li>
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-check" /></svg> Next.js
+                App Router and Pages Router
+              </li>
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-check" /></svg> Vue 3
+                and Nuxt
+              </li>
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-check" /></svg>
+                TanStack Router and TanStack Start
+              </li>
+            </ul>
+          </div>
+          <div class="code-card" data-site-tour="code">
+            <div class="tabs" role="tablist" aria-label="Code examples">
+              <button type="button" role="tab" class="tab" data-tab="vanilla" aria-selected="true">
+                JavaScript
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab"
+                data-tab="react"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                React
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab"
+                data-tab="vue"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Vue
+              </button>
+            </div>
+            <pre
+              class="code"
+              role="tabpanel"
+              tabindex="0"
+              aria-label="Code example"
+            ><code id="code-panel"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to action ----------------------------------------------------------------------- -->
+      <section class="section">
+        <div class="container">
+          <div class="cta">
+            <span class="cta-logo"><img src="/logo.png" alt="" width="56" height="56" /></span>
+            <h2>Give your users a better first day</h2>
+            <p>Free and open source under the MIT license.</p>
+            <div class="cta-actions">
+              <a
+                class="button button-light button-lg"
+                href="https://github.com/karmat-1/tourvane/blob/main/docs/getting-started.md"
+              >
+                Get started
+                <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </a>
+              <a
+                class="button button-outline-light button-lg"
+                href="https://github.com/karmat-1/tourvane"
+              >
+                <svg width="18" height="18" aria-hidden="true"><use href="#i-github" /></svg>
+                Star on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer">
+        <div class="brand">
+          <img src="/logo.png" alt="" width="28" height="28" />
+          <span>Tourvane</span>
+        </div>
+        <nav aria-label="Footer">
+          <a href="https://github.com/karmat-1/tourvane/tree/main/docs">Documentation</a>
+          <a href="https://github.com/karmat-1/tourvane/tree/main/examples">Examples</a>
+          <a href="https://github.com/karmat-1/tourvane/blob/main/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/karmat-1/tourvane">GitHub</a>
+        </nav>
+        <p>MIT licensed. This page is toured by Tourvane itself.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

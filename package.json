@@ -1,0 +1,41 @@
+{
+  "name": "tourvane-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.8.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "typecheck": "pnpm -r --filter \"./packages/*\" typecheck",
+    "test": "pnpm -r --filter \"./packages/*\" test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "playground": "pnpm --filter @tourvane/playground dev",
+    "playground:build": "pnpm --filter @tourvane/playground build",
+    "examples:build": "pnpm -r --filter \"./examples/*\" build",
+    "e2e": "pnpm playground:build && pnpm website:build && playwright test",
+    "e2e:examples": "pnpm examples:build && E2E_EXAMPLES=1 playwright test --project=examples",
+    "pack:check": "node scripts/pack-check.mjs",
+    "size": "node scripts/size.mjs",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm pack:check && pnpm size",
+    "website": "pnpm --filter @tourvane/website dev",
+    "website:build": "pnpm --filter @tourvane/website build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@axe-core/playwright": "4.11.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.62.0",
+    "@types/node": "24.19.2",
+    "esbuild": "0.27.7",
+    "eslint": "10.13.0",
+    "globals": "17.13.0",
+    "prettier": "3.9.10",
+    "publint": "0.3.25",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1"
+  }
+}

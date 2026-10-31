@@ -1,0 +1,22 @@
+{
+  "name": "@tourvane/example-vue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --port 4303 --strictPort"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.61.0",
+    "@tourvane/core": "workspace:*",
+    "@tourvane/vue": "workspace:*",
+    "vue": "3.5.44"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.10",
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "vue-tsc": "3.3.13"
+  }
+}

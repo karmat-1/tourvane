@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tourvane Playground</title>
+    <link rel="icon" href="/logo.png" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" data-tour="sidebar">
+        <div class="brand">
+          <img src="/logo.png" alt="" width="28" height="28" />
+          <span>Northwind</span>
+        </div>
+        <nav aria-label="Main">
+          <a href="#" class="nav-item active" data-tour="dashboard">Dashboard</a>
+          <a href="#" class="nav-item" data-tour="reports">Reports</a>
+          <a href="#" class="nav-item">Customers</a>
+          <button type="button" class="nav-item" data-tour="settings" id="settings-button">
+            Settings
+          </button>
+        </nav>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <label class="search">
+            <span class="visually-hidden">Search</span>
+            <input type="search" placeholder="Search" data-tour="search" />
+          </label>
+          <div class="topbar-actions">
+            <div class="menu">
+              <button
+                type="button"
+                class="btn"
+                id="more-button"
+                aria-expanded="false"
+                aria-controls="more-menu"
+              >
+                More
+              </button>
+              <div class="menu-panel" id="more-menu" hidden>
+                <button type="button" class="menu-item" data-tour="export">Export data</button>
+                <button type="button" class="menu-item">Print</button>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="icon-btn"
+              aria-label="Notifications"
+              data-tour="notifications"
+            >
+              ●
+            </button>
+          </div>
+        </header>
+
+        <section class="kpis" data-tour="analytics" aria-label="Key metrics">
+          <article class="kpi">
+            <h3>Revenue</h3>
+            <p>$48,210</p>
+            <span class="up">+12%</span>
+          </article>
+          <article class="kpi">
+            <h3>Active users</h3>
+            <p>3,914</p>
+            <span class="up">+4%</span>
+          </article>
+          <article class="kpi">
+            <h3>Churn</h3>
+            <p>1.8%</p>
+            <span class="down">+0.2%</span>
+          </article>
+          <article class="kpi">
+            <h3>NPS</h3>
+            <p>62</p>
+            <span class="up">+3</span>
+          </article>
+        </section>
+
+        <div class="grid">
+          <section class="panel" data-tour="chart">
+            <h2>Weekly traffic</h2>
+            <div class="bars" aria-hidden="true">
+              <span style="height: 40%"></span><span style="height: 65%"></span
+              ><span style="height: 52%"></span> <span style="height: 80%"></span
+              ><span style="height: 70%"></span><span style="height: 92%"></span>
+              <span style="height: 60%"></span>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Activity</h2>
+            <ul
+              class="activity"
+              data-testid="activity-scroller"
+              tabindex="0"
+              aria-label="Recent activity"
+            >
+              <li>Invoice #1001 paid</li>
+              <li>New signup: Ada</li>
+              <li>Plan upgraded</li>
+              <li>Invoice #1002 paid</li>
+              <li>New signup: Linus</li>
+              <li>Ticket closed</li>
+              <li>Invoice #1003 paid</li>
+              <li>New signup: Grace</li>
+              <li>Webhook retried</li>
+              <li>Invoice #1004 paid</li>
+              <li>Plan downgraded</li>
+              <li>New signup: Alan</li>
+              <li data-tour="activity-item" class="highlight">Payment failed: retry scheduled</li>
+              <li>Invoice #1005 paid</li>
+              <li>New signup: Edsger</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="panel billing" data-tour="billing">
+          <h2>Billing</h2>
+          <p>Your plan renews on the 1st. Manage payment methods and invoices here.</p>
+        </section>
+      </div>
+    </div>
+
+    <aside class="controls" aria-label="Playground controls">
+      <h2>Tourvane playground</h2>
+      <label
+        >Tour
+        <select id="tour-select">
+          <option value="full">Full product tour</option>
+          <option value="indicators">Indicators (pattern A)</option>
+          <option value="single">Single content cards (pattern B)</option>
+          <option value="multi">Multi content card (pattern C)</option>
+        </select>
+      </label>
+      <label
+        >Theme
+        <select id="theme-select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="auto">Auto</option>
+        </select>
+      </label>
+      <label
+        >Placement
+        <select id="placement-select">
+          <option value="">Per step</option>
+          <option>top</option>
+          <option>right</option>
+          <option>bottom</option>
+          <option>left</option>
+          <option>bottom-start</option>
+          <option>bottom-end</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="overlay-toggle" checked /> Overlay</label>
+      <label class="check"><input type="checkbox" id="spotlight-toggle" checked /> Spotlight</label>
+      <label class="check"
+        ><input type="checkbox" id="all-indicators-toggle" /> Show all indicators</label
+      >
+      <label class="check"><input type="checkbox" id="persist-toggle" /> Remember progress</label>
+      <div class="row">
+        <button type="button" class="btn primary" id="start-button">Start tour</button>
+        <button type="button" class="btn" id="destroy-button">Destroy</button>
+      </div>
+      <h3>Events</h3>
+      <ol id="event-log" aria-live="off"></ol>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

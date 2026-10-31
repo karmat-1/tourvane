@@ -1,0 +1,84 @@
+{
+  "name": "@tourvane/core",
+  "version": "0.1.0",
+  "description": "Framework agnostic product tours and onboarding overlays: indicators, guide cards, and multi page cards.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "product-tour",
+    "onboarding",
+    "walkthrough",
+    "guide",
+    "tooltip",
+    "spotlight",
+    "floating-ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karmat-1/tourvane.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/karmat-1/tourvane#readme",
+  "bugs": {
+    "url": "https://github.com/karmat-1/tourvane/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/tourvane.global.js",
+  "jsdelivr": "./dist/tourvane.global.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./icons": {
+      "import": {
+        "types": "./dist/icons.d.ts",
+        "default": "./dist/icons.js"
+      },
+      "require": {
+        "types": "./dist/icons.d.cts",
+        "default": "./dist/icons.cjs"
+      }
+    },
+    "./styles.css": "./dist/tourvane.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/copy-css.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-svg-core": "7.3.1",
+    "@fortawesome/free-solid-svg-icons": "7.3.1",
+    "happy-dom": "21.0.4",
+    "lucide": "1.61.0",
+    "tsup": "8.5.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.5"
+  }
+}
