@@ -6,3 +6,10 @@ allowBuilds:
   esbuild: true
 # Run package scripts with a POSIX-like shell on every OS (for `VAR=value command`).
 shellEmulator: true
+# Security overrides for transitive deps whose parents pin a vulnerable major.
+overrides:
+  'tsup>esbuild': ^0.28.2
+  'js-beautify>glob': ^14.0.6
+  '@mapbox/node-pre-gyp>tar': ^8.0.2
+  'editorconfig>minimatch': ^11.0.8
+  'readdir-glob>minimatch': ^11.0.8
