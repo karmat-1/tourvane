@@ -5,6 +5,12 @@ versioned together; see [docs/releasing.md](docs/releasing.md).
 
 ## Unreleased
 
+### Internal
+
+- Development dependencies updated to resolve all `pnpm audit` advisories (esbuild 0.28,
+  ESLint 10.16, typescript-eslint 8.75; Next.js 16.4.6 and Nuxt 4.6.4 in the examples) with
+  scoped `pnpm.overrides` for transitive packages. No changes to the published packages.
+
 ## 0.1.0
 
 Initial release.
